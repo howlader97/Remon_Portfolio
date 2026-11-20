@@ -261,7 +261,7 @@ class _ProjectCard extends StatelessWidget {
                       url: project.secondaryStoreUrl!,
                       text: project.secondaryStoreButtonText ?? "Google Play",
                       icon: project.secondaryPlatformIcon ?? Icons.android_rounded,
-                      color: const Color(0xFF10B981),
+                      color: project.badgeColor,
                     ),
                   ],
                 ],
@@ -795,7 +795,7 @@ class ProjectDetailsDialog extends StatelessWidget {
                                     "Open on ${project.secondaryStoreButtonText ?? 'Google Play'}",
                                 icon: project.secondaryPlatformIcon ??
                                     Icons.android_rounded,
-                                accentColor: const Color(0xFF10B981),
+                                accentColor: project.badgeColor,
                                 onPressed: () => UrlHelper.launchWebUrl(
                                     project.secondaryStoreUrl!),
                               ),
