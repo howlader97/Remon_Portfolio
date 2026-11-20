@@ -210,9 +210,10 @@ class _ProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top Row: Platform badge + Direct Store Button
+          // Top Row: Platform badge + Direct Store Button(s)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Platform tag
               Container(
@@ -242,39 +243,29 @@ class _ProjectCard extends StatelessWidget {
                 ),
               ),
 
-              // Direct Store Button (Tapping this opens link directly, without dialog)
-              if (project.storeUrl != null)
-                GestureDetector(
-                  onTap: () => UrlHelper.launchWebUrl(project.storeUrl!),
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: project.badgeColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: project.badgeColor,
-                        width: 1.2,
-                      ),
+              // Store Button(s) (Supports single or multiple store buttons e.g. App Store + Google Play)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (project.storeUrl != null)
+                    _buildDirectStoreButton(
+                      url: project.storeUrl!,
+                      text: project.storeButtonText ?? "Store",
+                      icon: project.platformIcon,
+                      color: project.badgeColor,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(project.platformIcon,
-                            size: 12, color: project.badgeColor),
-                        const SizedBox(width: 5),
-                        Text(
-                          project.storeButtonText ?? "Store",
-                          style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: project.badgeColor,
-                          ),
-                        ),
-                      ],
+                  if (project.secondaryStoreUrl != null) ...[
+                    const SizedBox(height: 6),
+                    _buildDirectStoreButton(
+                      url: project.secondaryStoreUrl!,
+                      text: project.secondaryStoreButtonText ?? "Google Play",
+                      icon: project.secondaryPlatformIcon ?? Icons.android_rounded,
+                      color: const Color(0xFF10B981),
                     ),
-                  ),
-                ),
+                  ],
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -371,6 +362,43 @@ class _ProjectCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildDirectStoreButton({
+    required String url,
+    required String text,
+    required IconData icon,
+    required Color color,
+  }) {
+    return GestureDetector(
+      onTap: () => UrlHelper.launchWebUrl(url),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: color,
+            width: 1.2,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 12, color: color),
+            const SizedBox(width: 5),
+            Text(
+              text,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -510,6 +538,113 @@ class ProjectDetailsDialog extends StatelessWidget {
                             height: 1.65,
                           ),
                         ),
+
+                        // Application Screenshots (If available)
+                        if (project.screenshots.isNotEmpty) ...[
+                          const SizedBox(height: 24),
+                          const Divider(color: PortfolioColors.border),
+                          const SizedBox(height: 20),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.photo_library_outlined,
+                                size: 18,
+                                color: project.badgeColor,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                "Application Screenshots & UI Preview",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: PortfolioColors.textPrimary,
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                "Tap screenshot to view",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 11.5,
+                                  color: PortfolioColors.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          SizedBox(
+                            height: 290,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: project.screenshots.length,
+                              separatorBuilder: (context, index) => const SizedBox(width: 14),
+                              itemBuilder: (context, index) {
+                                final imgPath = project.screenshots[index];
+                                return GestureDetector(
+                                  onTap: () => _showFullscreenImage(
+                                    context,
+                                    imgPath,
+                                    project.title,
+                                  ),
+                                  child: Container(
+                                    width: 145,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(
+                                        color: project.badgeColor.withValues(alpha: 0.35),
+                                        width: 1.2,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: 0.45),
+                                          blurRadius: 14,
+                                          offset: const Offset(0, 5),
+                                        ),
+                                      ],
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(15),
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          Image.asset(
+                                            imgPath,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (ctx, err, _) => Container(
+                                              color: PortfolioColors.surfaceElevated,
+                                              child: const Center(
+                                                child: Icon(
+                                                  Icons.broken_image_rounded,
+                                                  color: PortfolioColors.textMuted,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            bottom: 8,
+                                            right: 8,
+                                            child: Container(
+                                              padding: const EdgeInsets.all(5),
+                                              decoration: BoxDecoration(
+                                                color: Colors.black.withValues(alpha: 0.7),
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: const Icon(
+                                                Icons.fullscreen_rounded,
+                                                size: 14,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+
                         const SizedBox(height: 24),
                         const Divider(color: PortfolioColors.border),
                         const SizedBox(height: 20),
@@ -639,23 +774,45 @@ class ProjectDetailsDialog extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      if (project.storeUrl != null)
-                        GlowButton(
-                          text: "Open on ${project.storeButtonText ?? 'Store'}",
-                          icon: project.platformIcon,
-                          accentColor: project.badgeColor,
-                          onPressed: () =>
-                              UrlHelper.launchWebUrl(project.storeUrl!),
-                        )
-                      else
-                        Text(
-                          "Status: In Production / Architecture Showcase",
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            fontStyle: FontStyle.italic,
-                            color: PortfolioColors.textMuted,
-                          ),
+                      Flexible(
+                        child: Wrap(
+                          spacing: 12,
+                          runSpacing: 10,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            if (project.storeUrl != null)
+                              GlowButton(
+                                text:
+                                    "Open on ${project.storeButtonText ?? 'Store'}",
+                                icon: project.platformIcon,
+                                accentColor: project.badgeColor,
+                                onPressed: () =>
+                                    UrlHelper.launchWebUrl(project.storeUrl!),
+                              ),
+                            if (project.secondaryStoreUrl != null)
+                              GlowButton(
+                                text:
+                                    "Open on ${project.secondaryStoreButtonText ?? 'Google Play'}",
+                                icon: project.secondaryPlatformIcon ??
+                                    Icons.android_rounded,
+                                accentColor: const Color(0xFF10B981),
+                                onPressed: () => UrlHelper.launchWebUrl(
+                                    project.secondaryStoreUrl!),
+                              ),
+                            if (project.storeUrl == null &&
+                                project.secondaryStoreUrl == null)
+                              Text(
+                                "Status: In Production / Architecture Showcase",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 12,
+                                  fontStyle: FontStyle.italic,
+                                  color: PortfolioColors.textMuted,
+                                ),
+                              ),
+                          ],
                         ),
+                      ),
+                      const SizedBox(width: 14),
                       GlowButton(
                         text: "Close",
                         isOutlined: true,
@@ -670,6 +827,66 @@ class ProjectDetailsDialog extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  void _showFullscreenImage(
+      BuildContext context, String imagePath, String title) {
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                constraints:
+                    const BoxConstraints(maxWidth: 420, maxHeight: 780),
+                decoration: BoxDecoration(
+                  color: PortfolioColors.surface,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: PortfolioColors.border,
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.65),
+                      blurRadius: 40,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(19),
+                  child: InteractiveViewer(
+                    maxScale: 3.5,
+                    child: Image.asset(
+                      imagePath,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 14,
+                right: 14,
+                child: IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.black.withValues(alpha: 0.7),
+                  ),
+                  icon: const Icon(Icons.close_rounded,
+                      color: Colors.white, size: 22),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

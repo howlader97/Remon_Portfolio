@@ -7,11 +7,15 @@ class ProjectItem {
   final IconData platformIcon;
   final String? storeUrl;
   final String? storeButtonText;
+  final String? secondaryStoreUrl;
+  final String? secondaryStoreButtonText;
+  final IconData? secondaryPlatformIcon;
   final String? githubUrl;
   final String description;
   final List<String> techStack;
   final List<String> keyFeatures;
   final List<String> responsibilities;
+  final List<String> screenshots;
   final bool isFeatured;
   final Color badgeColor;
 
@@ -22,11 +26,15 @@ class ProjectItem {
     required this.platformIcon,
     this.storeUrl,
     this.storeButtonText,
+    this.secondaryStoreUrl,
+    this.secondaryStoreButtonText,
+    this.secondaryPlatformIcon,
     this.githubUrl,
     required this.description,
     required this.techStack,
     required this.keyFeatures,
     this.responsibilities = const [],
+    this.screenshots = const [],
     this.isFeatured = true,
     this.badgeColor = const Color(0xFF00D2FF),
   });

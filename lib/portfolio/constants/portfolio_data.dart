@@ -100,28 +100,36 @@ class PortfolioData {
     ProjectItem(
       title: "Inara Yoga",
       subtitle: "Studio Booking App",
-      platform: "iOS App Store",
-      platformIcon: Icons.apple,
+      platform: "iOS & Android",
+      platformIcon: Icons.devices_rounded,
       badgeColor: Color(0xFF38BDF8),
       storeUrl: "https://apps.apple.com/app/inara-yoga/id6759218108",
       storeButtonText: "App Store",
+      secondaryStoreUrl: "https://play.google.com/store/apps/details?id=com.inara.georgeapp",
+      secondaryStoreButtonText: "Google Play",
+      secondaryPlatformIcon: Icons.android_rounded,
       description:
-          "A premium iOS studio booking application engineered for high-performance class scheduling, "
+          "A premium iOS & Android studio booking application engineered for high-performance class scheduling, "
           "real-time spot reservations, and recurring memberships.",
       keyFeatures: [
         "Engineered real-time class booking engine with live spot counters and dynamic timetable filtering.",
         "Instant push notification confirmations and class reminders via Firebase Cloud Messaging (FCM).",
-        "Integrated Apple In-App Purchases (StoreKit) for recurring subscriptions and digital session passes.",
+        "Integrated Apple In-App Purchases (StoreKit) & Google Play Billing for recurring subscriptions and digital session passes.",
         "Automated session balance calculations and wallet pass synchronization.",
-        "Profiled rendering pipelines using Xcode Instruments to eradicate frame drops, delivering smooth 60 FPS transitions across all iOS devices.",
+        "Profiled rendering pipelines using Xcode Instruments to eradicate frame drops, delivering smooth 60 FPS transitions across all iOS & Android devices.",
       ],
       responsibilities: [
-        "Architected end-to-end iOS application architecture using Clean Architecture principles.",
-        "Implemented Apple StoreKit In-App Purchases and recurring subscription lifecycle management.",
+        "Architected end-to-end cross-platform application architecture using Clean Architecture principles.",
+        "Implemented Apple StoreKit & Google Play In-App Purchases and recurring subscription lifecycle management.",
         "Optimized rendering performance to maintain constant 60 FPS with zero memory leaks.",
-        "Published and deployed the application to Apple App Store Connect.",
+        "Published and deployed the application to Apple App Store Connect and Google Play Console.",
       ],
-      techStack: ["Flutter", "Dart", "REST APIs", "StoreKit (IAP)", "Firebase FCM", "Xcode Instruments"],
+      techStack: ["Flutter", "Dart", "REST APIs", "StoreKit (IAP)", "Google Play", "Firebase FCM", "Xcode Instruments"],
+      screenshots: [
+        "assets/images/projects/inara_1.jpg",
+        "assets/images/projects/inara_2.jpg",
+        "assets/images/projects/inara_3.jpg",
+      ],
     ),
     ProjectItem(
       title: "Al Khalifa Food Delivery",
@@ -149,6 +157,52 @@ class PortfolioData {
         "Published and maintained the production application on Google Play Console.",
       ],
       techStack: ["Flutter", "FastAPI", "SSLCommerz", "GetStorage", "Geolocation", "Google Maps"],
+    ),
+    ProjectItem(
+      title: "Dalsan Digital Market",
+      subtitle: "E-Commerce Mobile Application",
+      platform: "Google Play Store",
+      platformIcon: Icons.android_rounded,
+      badgeColor: Color(0xFF10B981),
+      storeUrl: "https://play.google.com/store/search?q=dalsan%20digital%20market&c=apps",
+      storeButtonText: "Google Play",
+      description:
+          "A high-performance cross-platform e-commerce mobile application bridging international trade (China to Somalia). "
+          "Enables customers to browse dynamic product catalogs, search with debounced queries, generate PDF catalogs on-device, "
+          "and purchase goods directly via automated WhatsApp integration.",
+      keyFeatures: [
+        "Developed a high-performance cross-platform e-commerce app enabling customers to browse and purchase international goods directly via automated WhatsApp integration.",
+        "Implemented robust reactive state management using Flutter Riverpod (v3) leveraging FutureProviders, AutoDispose, and Family modifiers for efficient lifecycle and cache management.",
+        "Built an optimized product catalog with multi-category filtering, responsive image gallery with zoom support, and real-time debounced product search (350ms) to minimize network payload.",
+        "Engineered a clean networking layer using Dio with interceptors, global error handling, and connectivity monitoring (ConnectivityPlus) for seamless offline/online state transitions.",
+        "Integrated on-device PDF generation and document sharing for product catalogs using the Dart PDF and Printing packages.",
+        "Utilized GoRouter for declarative routing and Skeletonizer for skeleton shimmer loading effects, delivering a 60fps polished user experience.",
+      ],
+      responsibilities: [
+        "Architected the application from scratch using Flutter and Riverpod with clean repository patterns.",
+        "Engineered automated WhatsApp checkout pipeline streamlining direct customer-to-merchant purchasing.",
+        "Built debounced search engine and dynamic multi-level category navigation for the international catalog.",
+        "Implemented client-side PDF document generation and invoice/catalog sharing using Dart PDF and Printing packages.",
+        "Optimized UI rendering performance with Skeletonizer shimmer placeholders and 60 FPS fluidity.",
+        "Published and deployed the application to Google Play Console.",
+      ],
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "GoRouter",
+        "Dio",
+        "REST API",
+        "Socket.IO",
+        "PDF/Printing",
+        "Skeletonizer",
+      ],
+      screenshots: [
+        "assets/images/projects/dalsan_1.jpg",
+        "assets/images/projects/dalsan_2.jpg",
+        "assets/images/projects/dalsan_3.jpg",
+        "assets/images/projects/dalsan_4.jpg",
+      ],
     ),
   ];
 

@@ -71,6 +71,7 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/projects/
     - assets/icons/
     #- .env # environment file add asset
 
