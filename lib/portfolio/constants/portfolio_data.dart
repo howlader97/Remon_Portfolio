@@ -164,7 +164,7 @@ class PortfolioData {
       platform: "Google Play Store",
       platformIcon: Icons.android_rounded,
       badgeColor: Color(0xFF10B981),
-      storeUrl: "https://play.google.com/store/search?q=dalsan%20digital%20market&c=apps",
+      storeUrl: "https://play.google.com/store/apps/details?id=com.aliboorow.dalsandigitalmarket",
       storeButtonText: "Google Play",
       description:
           "A high-performance cross-platform e-commerce mobile application bridging international trade (China to Somalia). "
