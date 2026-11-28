@@ -4,14 +4,14 @@ class PortfolioColors {
   PortfolioColors._();
 
   // Backgrounds - lighter, rich royal oceanic blue requested by user
-  static const Color background = Color(0xFF0E2338);
-  static const Color backgroundSecondary = Color(0xFF091827);
-  static const Color surface = Color(0xFF132B45);
-  static const Color surfaceElevated = Color(0xFF1B3A5C);
-  static const Color surfaceGlass = Color(0xDD132B45);
+  static const Color background = Color(0xFF153352);
+  static const Color backgroundSecondary = Color(0xFF102842);
+  static const Color surface = Color(0xFF193D64);
+  static const Color surfaceElevated = Color(0xFF224E7E);
+  static const Color surfaceGlass = Color(0xDD193D64);
 
   // Borders
-  static const Color border = Color(0xFF264C72);
+  static const Color border = Color(0xFF2E5E8E);
   static const Color borderGlow = Color(0xFF38BDF8);
   static const Color borderHighlight = Color(0xFF00D2FF);
 
@@ -48,13 +48,13 @@ class PortfolioColors {
   );
 
   static const LinearGradient glowGradient = LinearGradient(
-    colors: [Color(0x3300D2FF), Color(0x1A0E2338)],
+    colors: [Color(0x3300D2FF), Color(0x1A153352)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient cardGradient = LinearGradient(
-    colors: [Color(0xFF132B45), Color(0xFF0E2338)],
+    colors: [Color(0xFF193D64), Color(0xFF153352)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

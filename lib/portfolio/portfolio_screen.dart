@@ -405,10 +405,10 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF16385A), // Lighter, vibrant royal oceanic blue at top
-              Color(0xFF122E4A),
-              Color(0xFF0F263E), // Rich royal navy
-              Color(0xFF112942), // Luminous oceanic depth at bottom
+              Color(0xFF225282), // Significantly lighter, vibrant oceanic blue at top
+              Color(0xFF1D4772), // Vibrant rich royal ocean blue
+              Color(0xFF183E65), // Lifted mid tone (eliminates all dark murky navy)
+              Color(0xFF1B446E), // Luminous oceanic blue at bottom
             ],
             stops: [0.0, 0.30, 0.70, 1.0],
           ),
@@ -423,14 +423,14 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
               child: Center(
                 child: IgnorePointer(
                   child: Container(
-                    width: 950,
-                    height: 520,
+                    width: 1000,
+                    height: 550,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          Color(0x3200D2FF), // Soft luminous light
-                          Color(0x120077B6),
+                          Color(0x3E00D2FF), // Soft luminous light
+                          Color(0x1C0077B6),
                           Colors.transparent,
                         ],
                         stops: const [0.0, 0.48, 1.0],
@@ -443,18 +443,41 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
 
             // Premium right-side ambient spotlight (illuminates right flank & empty space)
             Positioned(
-              top: 260,
-              right: -180,
+              top: 240,
+              right: -160,
               child: IgnorePointer(
                 child: Container(
-                  width: 720,
-                  height: 720,
+                  width: 760,
+                  height: 760,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        Color(0x2C00D2FF), // Vibrant cyan luminous light like top
-                        Color(0x160077B6), // Ocean cyan/blue
+                        Color(0x3600D2FF), // Vibrant cyan luminous light
+                        Color(0x1B0077B6), // Ocean cyan/blue
+                        Colors.transparent,
+                      ],
+                      stops: const [0.0, 0.48, 1.0],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Mid-left ambient spotlight (illuminates Experience section and surrounding background)
+            Positioned(
+              top: 520,
+              left: -150,
+              child: IgnorePointer(
+                child: Container(
+                  width: 700,
+                  height: 700,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Color(0x3400D2FF), // Luminous blue/cyan spotlight
+                        Color(0x1A0077B6),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.48, 1.0],
@@ -466,18 +489,18 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
 
             // Premium bottom-left ambient spotlight (illuminates left side of Skills & cards)
             Positioned(
-              bottom: -80,
-              left: -160,
+              bottom: -60,
+              left: -140,
               child: IgnorePointer(
                 child: Container(
-                  width: 620,
-                  height: 620,
+                  width: 650,
+                  height: 650,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        Color(0x2800D2FF), // Matching soft luminous glow
-                        Color(0x140077B6),
+                        Color(0x3200D2FF), // Matching soft luminous glow
+                        Color(0x180077B6),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.48, 1.0],
@@ -489,18 +512,18 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
 
             // Premium bottom-right ambient spotlight (balances lower right corner)
             Positioned(
-              bottom: -100,
-              right: -120,
+              bottom: -80,
+              right: -100,
               child: IgnorePointer(
                 child: Container(
-                  width: 580,
-                  height: 580,
+                  width: 620,
+                  height: 620,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        Color(0x2200D2FF),
-                        Color(0x100077B6),
+                        Color(0x2E00D2FF),
+                        Color(0x160077B6),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.50, 1.0],

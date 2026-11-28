@@ -63,6 +63,30 @@ class PortfolioData {
         "Firebase",
       ],
     ),
+    ExperienceItem(
+      role: "Flutter Developer (Remote)",
+      company: "Remote Client Projects",
+      period: "2023 – 2024",
+      location: "Remote",
+      highlights: [
+        "Collaborated remotely with international clients, translating complex Figma and Adobe XD design prototypes into pixel-perfect, responsive Flutter applications.",
+        "Engineered modular, reusable UI design systems, custom animations, and responsive layouts delivering fluid 60 FPS performance across iOS and Android devices.",
+        "Integrated RESTful APIs, managed asynchronous client-server communication, local persistence, and state management using Riverpod and GetX.",
+        "Worked in asynchronous remote Agile environments, conducting Git-based code reviews and delivering sprint milestones with high code maintainability.",
+      ],
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Figma to Flutter",
+        "UI/UX Design",
+        "Responsive Layouts",
+        "Custom Animations",
+        "REST APIs",
+        "Riverpod",
+        "GetX",
+        "Git",
+      ],
+    ),
   ];
 
   // Top Published Applications (Live on Stores)

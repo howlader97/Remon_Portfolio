@@ -30,8 +30,12 @@ class ExperienceSection extends StatelessWidget {
                 subtitle:
                     "Demonstrated history of architecting production systems, optimizing runtime performance, and shipping high-value features.",
               ),
-              ...PortfolioData.experiences
-                  .map((exp) => _buildExperienceCard(context, exp)),
+              ...PortfolioData.experiences.map(
+                (exp) => Padding(
+                  padding: const EdgeInsets.only(bottom: 26),
+                  child: _buildExperienceCard(context, exp),
+                ),
+              ),
             ],
           ),
         ),
