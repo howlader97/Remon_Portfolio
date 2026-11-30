@@ -417,6 +417,8 @@ class PortfolioData {
         "Geolocation",
         "WebSockets",
         "LiveKit",
+        "Zegocloud",
+        "Agora",
       ],
     ),
   ];

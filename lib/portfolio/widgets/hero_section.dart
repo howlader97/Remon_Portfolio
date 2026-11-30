@@ -232,11 +232,14 @@ class HeroSection extends StatelessWidget {
   }
 
   Widget _buildHeroCard(BuildContext context, bool isDesktop) {
-    final imageHeight = isDesktop ? 370.0 : 310.0;
+    final imageHeight = isDesktop ? 280.0 : 230.0;
 
-    return HoverCard(
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: isDesktop ? 360 : double.infinity),
+        child: HoverCard(
       borderRadius: 24,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(18),
       borderColor: PortfolioColors.borderGlow,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -420,6 +423,8 @@ class HeroSection extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    ),
       ),
     );
   }
