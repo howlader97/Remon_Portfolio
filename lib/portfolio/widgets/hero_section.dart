@@ -269,8 +269,8 @@ class HeroSection extends StatelessWidget {
                 children: [
                   Image.asset(
                     "assets/images/remon111.jpg",
-                    fit: BoxFit.cover,
-                    alignment: const Alignment(0.0, 0.1),
+                    fit: BoxFit.fitWidth,
+                    alignment: Alignment.topCenter,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
                         color: PortfolioColors.surfaceElevated,
