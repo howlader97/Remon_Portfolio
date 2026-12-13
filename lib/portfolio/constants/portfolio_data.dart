@@ -156,6 +156,44 @@ class PortfolioData {
       ],
     ),
     ProjectItem(
+      title: "Nexprime",
+      subtitle: "Multi-Vendor E-Commerce App",
+      platform: "iOS App Store",
+      platformIcon: Icons.apple,
+      badgeColor: Color(0xFF00D2FF),
+      storeUrl: "https://apps.apple.com/us/app/nexprime/id6764856489",
+      storeButtonText: "App Store",
+      description:
+          "A feature-rich multi-vendor e-commerce mobile application where both vendors and customers "
+          "can buy and sell products through a unified platform. The application provides a seamless shopping "
+          "experience with secure payments, real-time communication, and live product showcasing.",
+      keyFeatures: [
+        "Multi-role system with Customer and Vendor accounts.",
+        "Customers can browse, purchase, and also become sellers by listing their own products.",
+        "Vendors can manage their stores, upload products, and host live streaming sessions to showcase products in real time.",
+        "Built-in real-time messaging system for direct communication between customers and vendors.",
+        "Secure online payments powered by Stripe Payment Gateway.",
+        "Product browsing with categories, search, and detailed product information.",
+        "Shopping cart, wishlist, and order management.",
+        "User authentication and profile management.",
+        "Responsive and user-friendly UI designed for a smooth shopping experience.",
+      ],
+      responsibilities: [
+        "Architected multi-vendor e-commerce application using Riverpod for robust scalable state management.",
+        "Integrated LiveKit real-time interactive video streaming for live vendor product showcases.",
+        "Built real-time messaging channel for direct vendor-customer communication.",
+        "Implemented secure Stripe payment gateway for seamless online checkout transactions.",
+        "Engineered responsive and intuitive UI optimized across all device form factors.",
+      ],
+      techStack: ["Flutter", "Riverpod", "LiveKit", "Stripe", "REST API", "Git & GitHub"],
+      screenshots: [
+        "assets/images/projects/nexprime_1.png",
+        "assets/images/projects/nexprime_2.jpg",
+        "assets/images/projects/nexprime_3.jpg",
+        "assets/images/projects/nexprime_4.jpg",
+      ],
+    ),
+    ProjectItem(
       title: "Al Khalifa Food Delivery",
       subtitle: "On-Demand Food Logistics",
       platform: "Google Play Store",
@@ -232,38 +270,6 @@ class PortfolioData {
 
   // Enterprise Systems, In-Development & Plugin Projects
   static const List<ProjectItem> otherProjects = [
-    ProjectItem(
-      title: "Nexprime",
-      subtitle: "Multi-Vendor E-Commerce App",
-      platform: "E-Commerce & LiveKit",
-      platformIcon: Icons.shopping_bag_outlined,
-      badgeColor: Color(0xFF00D2FF),
-      storeUrl: null,
-      storeButtonText: "View Details",
-      description:
-          "A feature-rich multi-vendor e-commerce mobile application where both vendors and customers "
-          "can buy and sell products through a unified platform. The application provides a seamless shopping "
-          "experience with secure payments, real-time communication, and live product showcasing.",
-      keyFeatures: [
-        "Multi-role system with Customer and Vendor accounts.",
-        "Customers can browse, purchase, and also become sellers by listing their own products.",
-        "Vendors can manage their stores, upload products, and host live streaming sessions to showcase products in real time.",
-        "Built-in real-time messaging system for direct communication between customers and vendors.",
-        "Secure online payments powered by Stripe Payment Gateway.",
-        "Product browsing with categories, search, and detailed product information.",
-        "Shopping cart, wishlist, and order management.",
-        "User authentication and profile management.",
-        "Responsive and user-friendly UI designed for a smooth shopping experience.",
-      ],
-      responsibilities: [
-        "Architected multi-vendor e-commerce application using Riverpod for robust scalable state management.",
-        "Integrated LiveKit real-time interactive video streaming for live vendor product showcases.",
-        "Built real-time messaging channel for direct vendor-customer communication.",
-        "Implemented secure Stripe payment gateway for seamless online checkout transactions.",
-        "Engineered responsive and intuitive UI optimized across all device form factors.",
-      ],
-      techStack: ["Flutter", "Riverpod", "LiveKit", "Stripe", "REST API", "Git & GitHub"],
-    ),
     ProjectItem(
       title: "InstaLive",
       subtitle: "Live Streaming & Social Commerce",
