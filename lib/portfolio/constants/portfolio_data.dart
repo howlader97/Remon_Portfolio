@@ -160,7 +160,7 @@ class PortfolioData {
       subtitle: "Multi-Vendor E-Commerce App",
       platform: "iOS App Store",
       platformIcon: Icons.apple,
-      badgeColor: Color(0xFF00D2FF),
+      badgeColor: Color(0xFF8B5CF6),
       storeUrl: "https://apps.apple.com/us/app/nexprime/id6764856489",
       storeButtonText: "App Store",
       description:
